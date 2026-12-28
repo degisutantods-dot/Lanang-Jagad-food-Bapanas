@@ -14,14 +14,6 @@ ASSET_DIR.mkdir(exist_ok=True)
 
 st.set_page_config(page_title="Lanang Jagad Food", page_icon="🍱", layout="wide")
 
-DEFAULT_PRODUCTS = [
-    ("Roti Cokelat", "Bakery & Pastry", 8000, "Roti lembut isi cokelat", 20),
-    ("Donat Gula", "Donat", 7000, "Donat tabur gula", 20),
-    ("Brownies", "Kue", 12000, "Brownies potong", 15),
-    ("Risoles Mayo", "Gorengan & Snack", 8000, "Risoles mayo", 20),
-    ("Nasi Ayam", "Makanan", 18000, "Nasi dengan lauk ayam", 15),
-    ("Es Teh", "Minuman", 5000, "Minuman teh dingin", 30),
-]
 
 def connect():
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -108,7 +100,7 @@ with st.sidebar:
     st.caption("Pesan Hari Ini, Nikmati Esok Hari")
     page = st.radio("Menu", ["Beranda & Menu", "Keranjang & Checkout", "Pesanan Saya", "Admin"])
     st.divider()
-    st.caption("Layanan uji coba untuk pemesanan internal Gedung E.")
+    st.caption("Food Market Place untuk pemesanan internal Gedung E. Created by Degi Sutanto 29 Desember 2026")
 
 if page == "Beranda & Menu":
     st.markdown('<div class="brand">🍱 LANANG JAGAD FOOD</div><div class="tagline">Food marketplace untuk karyawan Gedung E Badan Pangan Nasional</div>', unsafe_allow_html=True)
@@ -234,7 +226,7 @@ elif page == "Admin":
     st.warning("Mode prototipe: ganti kata sandi admin sebelum aplikasi dipakai sungguhan.")
     password = st.text_input("Kata sandi admin", type="password")
     if password != st.secrets.get("ADMIN_PASSWORD", "ljf-admin-ganti"):
-        st.info("Masukkan kata sandi admin untuk membuka dashboard. Kata sandi awal prototipe: ljf-admin-ganti")
+        st.info("Masukkan kata sandi admin untuk membuka dashboard.")
     else:
         tabs = st.tabs(["Ringkasan & Pesanan", "Kelola Produk", "Pengaturan QRIS"])
         with tabs[0]:
@@ -362,4 +354,4 @@ elif page == "Admin":
                 st.image(row["value"], width=260)
 
 st.divider()
-st.caption("LANANG JAGAD FOOD • Prototipe aplikasi pemesanan internal. Belum terhubung ke payment gateway QRIS otomatis.")
+st.caption("LANANG JAGAD FOOD • Aplikasi pemesanan internal. Belum terhubung ke payment gateway QRIS otomatis.")
