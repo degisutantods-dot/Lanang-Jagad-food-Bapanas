@@ -127,7 +127,7 @@ with st.sidebar:
     st.caption("Pesan Hari Ini, Nikmati Esok Hari")
     page = st.radio("Menu", ["Beranda & Menu", "Keranjang & Checkout", "Pesanan Saya", "Admin"])
     st.divider()
-    st.caption("Layanan uji coba untuk pemesanan internal Gedung E.")
+    st.caption("Layanan uji coba untuk pemesanan kantor Jakarta Selatan.")
 
 if page == "Beranda & Menu":
     st.markdown('<div class="brand">🍱 LANANG JAGAD FOOD</div><div class="tagline">Food marketplace untuk karyawan Gedung E Badan Pangan Nasional</div>', unsafe_allow_html=True)
