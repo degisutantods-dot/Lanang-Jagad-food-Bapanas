@@ -184,7 +184,7 @@ elif page == "Keranjang & Checkout":
         st.divider()
         st.subheader("Data pemesan")
         with st.form("checkout_form"):
-            buyer = st.text_input("Nama karyawan *")
+            buyer = st.text_input("Nama perusahaan dan karyawan *")
             unit = st.text_input("Unit kerja / bagian *")
             phone = st.text_input("Nomor HP (opsional)")
             dates = workdays_from(date.today())
