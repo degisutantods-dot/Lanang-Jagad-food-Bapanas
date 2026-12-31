@@ -322,7 +322,7 @@ elif page == "Admin":
     st.title("🔐 Dashboard Admin")
     st.warning("Mode prototipe: ganti kata sandi admin sebelum aplikasi dipakai sungguhan.")
     password = st.text_input("Kata sandi admin", type="password")
-    if password != st.secrets.get("ADMIN_PASSWORD", ""):
+    if password != st.secrets.get("ADMIN_PASSWORD", "Sutanto@123"):
         st.info("Masukkan kata sandi admin untuk membuka dashboard.")
     else:
         tabs = st.tabs(["Ringkasan & Pesanan", "Kelola Produk", "Pengaturan QRIS"])
